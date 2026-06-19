@@ -16,13 +16,14 @@ import com.aventstack.extentreports.Status;
 
 import base.BaseClass;
 
-public class ITestListenerClass extends BaseClass implements ITestListener {
+public class ITestListenerClass implements ITestListener {
 	
 	  private ExtentReports extent;
 	  private ExtentTest test;
+	  String dest = System.getProperty("user.dir") + "/reports/screenshot.png";
 	
     public void onStart(ITestContext context) {
-    	System.out.println("Listener started");
+    	
     	extent = Reports.getInstance();
     	//added comment
       }
@@ -36,7 +37,6 @@ public class ITestListenerClass extends BaseClass implements ITestListener {
 	public void onTestFailure(ITestResult result) {
 		TakesScreenshot ss = ((TakesScreenshot) BaseClass.driver);
 		File screenshot = ss.getScreenshotAs(OutputType.FILE);
-		String dest = System.getProperty("user.dir") + "/reports/screenshot.png";
 		File destFile = new File(dest);
 		
 		try {

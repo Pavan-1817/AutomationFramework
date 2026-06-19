@@ -2,7 +2,6 @@ package pageClass;
 
 import java.time.Duration;
 
-
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -38,15 +37,16 @@ public class AmazonPage {
 	@FindBy(xpath="(//span[text()=' No Thanksed '])[1]")
 	WebElement noThanks;
 	
-	@FindBy(xpath="(//span[text()=' Cart ']/preceding-sibling::input)[1]")
+	@FindBy(xpath="//a[normalize-space(text())='Go to Cart']")
 	WebElement cartButton;
 	
 	public void searchForSamsung() {
-		continueShopping.click();
+		//continueShopping.click();
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
 		wait.until(ExpectedConditions.visibilityOf(searchBox));
 		searchBox.sendKeys("Galaxy S25 Ultra");
 		searchBox.sendKeys(Keys.ENTER);
+
 	}
 	
 	public void selectProduct() {
@@ -56,8 +56,6 @@ public class AmazonPage {
 	}
 	
 	public void addProductToCart() {
-		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(3));
-		wait.until(ExpectedConditions.visibilityOf(addToCart));
 		addToCart.click();
 	}
 	
@@ -67,11 +65,7 @@ public class AmazonPage {
 		} catch (InterruptedException e) {
 			e.printStackTrace();
 		}
-		//Boolean noThanksVis = noThanks.isDisplayed();
-		
-//		if(noThanksVis) {
-//			noThanks.click();
-//		}
+	
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
 		wait.until(ExpectedConditions.elementToBeClickable(cartButton));
 		cartButton.click();

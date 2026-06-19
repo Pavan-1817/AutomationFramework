@@ -2,5 +2,6 @@ base\BaseClass.class
 utils\ExcelRead.class
 utils\Reports.class
 utils\ITestListenerClass.class
+base\DriverClass.class
 pageClass\OrangeHRM.class
 pageClass\AmazonPage.class

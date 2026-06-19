@@ -1,2 +1,5 @@
-data\DataProviders.class
+StepDefinitions\TestRunner.class
+StepDefinitions\Hooks.class
 tests\AmazonTest.class
+StepDefinitions\LoginStepDefs.class
+data\DataProviders.class
